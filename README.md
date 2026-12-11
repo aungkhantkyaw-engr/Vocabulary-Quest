@@ -1,45 +1,75 @@
 # Vocabulary Quest
 
-A Python desktop application for learning vocabulary using the Gemini API, taking a quiz, and reviewing learning history saved in SQLite.
+A Python desktop application for learning vocabulary using
+the Gemini API, taking quizzes, and reviewing learning
+history saved in SQLite.
 
 ## Features
 
-- Choose a language and topic; generate ten vocabulary words with pronunciation, English translations and example sentences.
-- Generate five multiple-choice questions based on the lesson, calculate the score in Python, and display correct answers.
-- Save lessons and the latest quiz score for each lesson in a local SQLite database.
-- Review saved vocabulary and scores using a Tkinter interface.
+- Select a language and topic.
+- Generate ten vocabulary words with pronunciation,
+  English translations, and example sentences.
+- Generate five multiple-choice questions based on
+  the vocabulary.
+- Calculate quiz scores in Python and display correct answers.
+- Save vocabulary and quiz results in a local SQLite database.
+- Review previous learning sessions through a Tkinter interface.
 
 ## Setup (macOS)
 
-1. Install Python 3.11 or newer from https://www.python.org/downloads/macos/.
-2. Open the project folder in a terminal and run:
+1. Install Python 3.11 or newer from
+   [python.org](https://www.python.org/downloads/macos/).
+
+2. Open the project folder in Terminal and run:
 
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   python -m pip install --upgrade pip
    python -m pip install -r requirements.txt
    cp .env.example .env
    ```
 
-3. Create an API key at https://aistudio.google.com/apikey. Edit the local `.env` file and replace `paste_your_key_here` with your key. Select a supported Gemini model with access under your project if the default model is unavailable. Never commit `.env`.
-4. Check Tkinter with `python -m tkinter`, close the test window, then run:
+3. Obtain a Gemini API key from
+   [Google AI Studio](https://aistudio.google.com/apikey).
+   Configure `GEMINI_API_KEY` in the local `.env` file.
+   Select a supported Gemini model if the default model
+   is unavailable. Keep `.env` private.
+
+4. Verify Tkinter:
+
+   ```bash
+   python -m tkinter
+   ```
+
+5. Close the test window and launch the application:
 
    ```bash
    python main.py
    ```
 
-SQLite creates `vocabulary.db` automatically. An internet connection is required for generating lessons and quizzes; history can be viewed offline.
+The SQLite database (`vocabulary.db`) is created automatically.
+An internet connection is required to generate vocabulary and
+quizzes. Saved learning history can be accessed offline.
 
-## Files
+## Project Files
 
-- `main.py`: Tkinter application and interaction flow.
-- `gemini_api.py`: Gemini requests, response validation, and scoring.
-- `database.py`: SQLite storage and retrieval.
-- `test_project.py`: Offline tests for scoring, response processing and database operations.
+- `main.py`: Graphical user interface and application logic.
+- `gemini_api.py`: Gemini API requests, response processing,
+  and quiz scoring.
+- `database.py`: SQLite database operations.
+- `test_project.py`: Automated tests.
+- `requirements.txt`: Required Python packages.
+- `.env.example`: API configuration template.
+- `.gitignore`: Excludes private and temporary files.
 
-Run offline tests using `python -m unittest -v`.
+## Testing
 
-## Demonstration video
+Run the automated tests using:
+
+```bash
+python -m unittest -v
+```
+
+## Demonstration Video
 
 [Download the application demonstration video](https://github.com/aungkhantkyaw-engr/Vocabulary-Quest/releases/download/v1.0/Python.Project.Recording.mp4)
