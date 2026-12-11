@@ -42,6 +42,8 @@ Run offline tests using `python -m unittest -v`.
 
 ## Demonstration video
 
-[Watch the application demonstration](REPLACE_WITH_YOUR_VIDEO_URL)
+## Demonstration Video
+
+[Download the application demonstration video](https://github.com/aungkhantkyaw-engr/Vocabulary-Quest/releases/download/v1.0/Python.Project.Recording.mp4)
 
 Replace the placeholder with the accessible link to your recorded demonstration before submitting.
